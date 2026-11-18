@@ -1,0 +1,16 @@
+Dockerfile
+  h_ff0005bef58c9d 110
+Dockerfile_jdk
+  h_ff0005bef58c9d 110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8a05be040213fce2b950c0cdb803bfed9430b601",
+  "prompts": {},
+  "humans": {
+    "h_ff0005bef58c9d": {
+      "author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}

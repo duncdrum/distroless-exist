@@ -1,0 +1,37 @@
+Dockerfile
+  s_6e00cd0a4b2b67::t_c3e0fecd690189 83
+  s_6e00cd0a4b2b67::t_c7e339e4090485 119-124
+  s_6e00cd0a4b2b67::t_8f5d95ad0edef1 61-63
+Dockerfile_j8
+  s_6e00cd0a4b2b67::t_974d292f03f734 89
+  s_6e00cd0a4b2b67::t_ed60e3b95e9d83 64-66
+  s_6e00cd0a4b2b67::t_51d6bb2f1bb8a8 121-126
+Dockerfile_jdk
+  s_6e00cd0a4b2b67::t_6b7e07f9e3bbdf 69-71,78
+  s_6e00cd0a4b2b67::t_73468de9f01a20 117-122
+Dockerfile_j11
+  s_6e00cd0a4b2b67::t_077bf1057398b0 89
+  s_6e00cd0a4b2b67::t_9d89e1bb63ef18 122-127
+  s_6e00cd0a4b2b67::t_8263f56c7b8463 64-66
+test/bats/08-healthcheck-spec.bats
+  s_6e00cd0a4b2b67::t_7d3529cb2c64eb 1-3,14-22,24-27,29-32,34-35
+  s_6e00cd0a4b2b67::t_bdedae2e27444c 4-13,23,28,33
+healthcheck/HealthCheck.java
+  s_6e00cd0a4b2b67::t_06499c177c400b 1-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f61b623906974d92a243c0f3415fee689938c527",
+  "prompts": {},
+  "sessions": {
+    "s_6e00cd0a4b2b67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aaeb4bb-5642-4a88-bc1e-9fdabebc523f",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}

@@ -66,12 +66,16 @@ RUN LIB=$(echo /exist/exist-distribution/target/exist-distribution*-dir/lib) \
  && java -cp "$LIB/*" net.sf.saxon.Transform -s:"$CONF" -xsl:/tmp/conf-docker.xslt -o:/tmp/conf.xml \
  && mv /tmp/conf.xml "$CONF"
 
+COPY healthcheck/HealthCheck.java /tmp/healthcheck/HealthCheck.java
+RUN javac -d /tmp/healthcheck /tmp/healthcheck/HealthCheck.java
+
 FROM eclipse-temurin:21-noble
 # Copy eXist-db
 COPY --from=builder /exist/exist-distribution/target/exist-distribution*-dir/LICENSE /exist/LICENSE
 COPY --from=builder /exist/exist-distribution/target/exist-distribution*-dir/etc /exist/etc
 COPY --from=builder /exist/exist-distribution/target/exist-distribution*-dir/lib /exist/lib
 COPY --from=builder /exist/exist-distribution/target/exist-distribution*-dir/schema /exist/schema
+COPY --from=builder /tmp/healthcheck/HealthCheck.class /exist/healthcheck/HealthCheck.class
 COPY log4j2.xml /exist/etc
 
 # Get autodeploy stuff directly
@@ -110,11 +114,12 @@ ENV JAVA_TOOL_OPTIONS="\
   -XX:-UseBASE64Intrinsics \
   -XX:+ExitOnOutOfMemoryError"
 
-HEALTHCHECK CMD [ "java", "org.exist.start.Main", "client", \
-    "--no-gui",  \
-    "--user", "guest", \
-    "--password", "guest", \
-    "--xpath", "system:get-version()" ]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 CMD [ \
+    "java", "-Xms4m", "-Xmx16m", \
+    "-XX:-UseZGC", "-XX:-UseG1GC", "-XX:+UseSerialGC", \
+    "-XX:-UseStringDeduplication", "-XX:-UseNUMA", \
+    "-XX:TieredStopAtLevel=1", "-XX:ActiveProcessorCount=1", \
+    "-cp", "/exist/healthcheck", "HealthCheck" ]
 
 ENTRYPOINT [ "java", "--enable-native-access=ALL-UNNAMED", "--add-modules", "jdk.incubator.vector", "org.exist.start.Main"]
 

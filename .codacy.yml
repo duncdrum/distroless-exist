@@ -1,0 +1,5 @@
+---
+# healthcheck/HealthCheck.java is a single-file, default-package probe run via
+# `java -cp /exist/healthcheck HealthCheck`; the named-package rule doesn't apply.
+exclude_paths:
+  - "healthcheck/**"

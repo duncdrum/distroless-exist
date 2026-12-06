@@ -58,6 +58,9 @@ RUN --mount=type=cache,id=maven,target=/root/.m2 \
         rm -f /root/.m2/settings.xml && \
         echo "Cleaned up settings.xml to prevent token exposure"'
 
+COPY healthcheck/HealthCheck.java /tmp/healthcheck/HealthCheck.java
+RUN javac -d /tmp/healthcheck /tmp/healthcheck/HealthCheck.java
+
 
 FROM gcr.io/distroless/java21-debian13:${DISTRO_TAG} AS build_full
 ARG USR=root
@@ -77,6 +80,7 @@ COPY --from=builder --chown=${USR} /exist/exist-distribution/target/exist-distri
 COPY --from=builder --chown=${USR} /exist/exist-distribution/target/exist-distribution*-dir/etc /exist/etc
 COPY --from=builder --chown=${USR} /exist/exist-distribution/target/exist-distribution*-dir/lib /exist/lib
 COPY --from=builder --chown=${USR} /exist/exist-distribution/target/exist-distribution*-dir/schema /exist/schema
+COPY --from=builder --chown=${USR} /tmp/healthcheck/HealthCheck.class /exist/healthcheck/HealthCheck.class
 COPY --chown=${USR} log4j2.xml /exist/etc
 
 
@@ -112,11 +116,12 @@ ENV JAVA_TOOL_OPTIONS="\
 
 USER ${USR}
 
-HEALTHCHECK CMD [ "java", "org.exist.start.Main", "client", \
-    "--no-gui",  \
-    "--user", "guest", \
-    "--password", "guest", \
-    "--xpath", "system:get-version()" ]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 CMD [ \
+    "java", "-Xms4m", "-Xmx16m", \
+    "-XX:-UseZGC", "-XX:-UseG1GC", "-XX:+UseSerialGC", \
+    "-XX:-UseStringDeduplication", "-XX:-UseNUMA", \
+    "-XX:TieredStopAtLevel=1", "-XX:ActiveProcessorCount=1", \
+    "-cp", "/exist/healthcheck", "HealthCheck" ]
 
 ENTRYPOINT [ "java", "org.exist.start.Main"]
 

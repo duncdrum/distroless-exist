@@ -1,0 +1,19 @@
+test/bats/05-cgroup-spec.bats
+  s_cdb33f7da0fc7c::t_5f244740beea6c 10-12,22-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a9f2d227a1e696eac976cb52887d662a25bb547a",
+  "prompts": {},
+  "sessions": {
+    "s_cdb33f7da0fc7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4eac1881-91b7-48e3-ac24-c8b40cb55270",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}

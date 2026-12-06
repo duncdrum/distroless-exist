@@ -1,0 +1,21 @@
+healthcheck/HealthCheck.java
+  s_cdb33f7da0fc7c::t_a246bbc500b459 20-25,33-34,42-43
+.codacy.yml
+  s_cdb33f7da0fc7c::t_b3acaeb9612eb3 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "74b98ddd474a6e0df32ab560b23e26787f9ec781",
+  "prompts": {},
+  "sessions": {
+    "s_cdb33f7da0fc7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4eac1881-91b7-48e3-ac24-c8b40cb55270",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}

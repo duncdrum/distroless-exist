@@ -28,30 +28,30 @@ public final class HealthCheck {
     private HealthCheck() {
     }
 
-    public static void main(String[] args) throws Exception {
-        String target = args.length > 0 ? args[0] : DEFAULT_URL;
-        HttpURLConnection conn = (HttpURLConnection)
+    public static void main(final String[] args) throws Exception {
+        final String target = args.length > 0 ? args[0] : DEFAULT_URL;
+        final HttpURLConnection conn = (HttpURLConnection)
             URI.create(target).toURL().openConnection();
         conn.setRequestMethod("GET");
         conn.setInstanceFollowRedirects(false);
         conn.setConnectTimeout(TIMEOUT_MS);
         conn.setReadTimeout(TIMEOUT_MS);
         try {
-            int code = conn.getResponseCode();
+            final int code = conn.getResponseCode();
             if (code < 200 || code >= 300) {
                 System.err.println(
                     "Unhealthy HTTP " + code + " from " + target);
                 System.exit(1);
             }
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            byte[] buf = new byte[4096];
+            final ByteArrayOutputStream out = new ByteArrayOutputStream();
+            final byte[] buf = new byte[4096];
             try (InputStream in = conn.getInputStream()) {
                 int n;
                 while ((n = in.read(buf)) != -1) {
                     out.write(buf, 0, n);
                 }
             }
-            String body = new String(out.toByteArray(), StandardCharsets.UTF_8);
+            final String body = new String(out.toByteArray(), StandardCharsets.UTF_8);
             if (!body.contains(EXPECTED_STATUS)) {
                 System.err.println("Unhealthy database status from " + target);
                 System.exit(1);

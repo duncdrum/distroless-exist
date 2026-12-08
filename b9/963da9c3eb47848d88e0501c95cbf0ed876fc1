@@ -1,0 +1,19 @@
+healthcheck/HealthCheck.java
+  s_62f8601bb440d7::t_d53769ade59971 31-33,40,46-47,54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b9963da9c3eb47848d88e0501c95cbf0ed876fc1",
+  "prompts": {},
+  "sessions": {
+    "s_62f8601bb440d7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c55949a5-2763-4a60-ac47-1370a7cba761",
+        "model": "grok-4.7"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+.github/workflows/ci-java11.yml
+  s_8e8a50010191e6::t_149c492e7bbb40 144-150
+Dockerfile
+  s_8e8a50010191e6::t_149c492e7bbb40 80-84
+test/bats/10-jdk-spec.bats
+  s_8e8a50010191e6::t_149c492e7bbb40 1-10
+.github/workflows/ci-java21.yml
+  s_8e8a50010191e6::t_f3e0c147d3f281 158
+  s_8e8a50010191e6::t_149c492e7bbb40 139-145
+  s_8e8a50010191e6::t_7be82668f8e4a4 157,159
+.github/workflows/ci-java8.yml
+  s_8e8a50010191e6::t_149c492e7bbb40 144-150
+.github/workflows/ci-jdk21.yml
+  s_8e8a50010191e6::t_149c492e7bbb40 92-98
+  s_8e8a50010191e6::t_fed3c0939733ac 115
+README.md
+  s_8e8a50010191e6::t_24039ea556b54a 50-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1207b091c4ff7dee621b07cde545c3fed11e3f0f",
+  "prompts": {},
+  "sessions": {
+    "s_8e8a50010191e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "021d7b34-2086-44bb-9c03-28d74a5fa55f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+.github/workflows/ci-java21.yml
+  s_8e8a50010191e6::t_718241f5c2129b 108,238,314
+test/bats/09-nonroot-spec.bats
+  s_8e8a50010191e6::t_7ed37618c52811 1-26
+README.md
+  s_8e8a50010191e6::t_89085fdf3682d8 45,49
+.github/workflows/ci-java11.yml
+  s_8e8a50010191e6::t_d486885878ab59 112,243,320
+.github/workflows/ci-java8.yml
+  s_8e8a50010191e6::t_6b169c8b9ccc5d 112,234,311
+test/bats/vector-connect-spec.bats
+  s_8e8a50010191e6::t_7e7472da58c7bb 17-18
+Dockerfile
+  s_8e8a50010191e6::t_d0c0d5380ff929 25-26,35,37-40,60,62,68-79,104-106,148-150
+vector/conf-docker.xslt
+  s_8e8a50010191e6::t_d0c0d5380ff929 38-48,52
+.github/workflows/ci-jdk21.yml
+  s_8e8a50010191e6::t_7e7472da58c7bb 77,83,144,146
+test/bats/vector-spec.bats
+  s_8e8a50010191e6::t_7e7472da58c7bb 6,11-13,17,22,29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8eefbc01825af44740fd1b6941da420985b33d03",
+  "prompts": {},
+  "sessions": {
+    "s_8e8a50010191e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "021d7b34-2086-44bb-9c03-28d74a5fa55f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+test/bats/10-jdk-spec.bats
+  s_8e8a50010191e6::t_7f31bae3d068eb 4-6,8-9,11-13
+test/bats/fixtures/min-jdk-version
+  s_8e8a50010191e6::t_dc8ac3f534b2c3 1
+README.md
+  s_8e8a50010191e6::t_4cc0d0e81ba6ae 46-48
+  s_8e8a50010191e6::t_6d759cbd6a6a78 51-55,58-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "059359a0aa3318c281334affbb8decb296428dfd",
+  "prompts": {},
+  "sessions": {
+    "s_8e8a50010191e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "021d7b34-2086-44bb-9c03-28d74a5fa55f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}

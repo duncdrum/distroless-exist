@@ -1,0 +1,28 @@
+README.md
+  s_8e8a50010191e6::t_f84e77202aa981 57
+  s_8e8a50010191e6::t_a89dd294c4dcea 60
+test/bats/vector-connect-spec.bats
+  s_8e8a50010191e6::t_f84e77202aa981 32
+Dockerfile_j8
+  s_8e8a50010191e6::t_f84e77202aa981 34,91-92
+Dockerfile_j11
+  s_8e8a50010191e6::t_f84e77202aa981 34,91-92
+test/bats/01-connect-spec.bats
+  s_8e8a50010191e6::t_f84e77202aa981 34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "df8686ab93c6fbb5240c71870f2812ff292d707b",
+  "prompts": {},
+  "sessions": {
+    "s_8e8a50010191e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "021d7b34-2086-44bb-9c03-28d74a5fa55f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}

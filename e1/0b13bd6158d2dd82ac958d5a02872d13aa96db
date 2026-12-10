@@ -1,0 +1,19 @@
+test/bats/10-jdk-spec.bats
+  s_8e8a50010191e6::t_58110d2bf7c087 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e10b13bd6158d2dd82ac958d5a02872d13aa96db",
+  "prompts": {},
+  "sessions": {
+    "s_8e8a50010191e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "021d7b34-2086-44bb-9c03-28d74a5fa55f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}

@@ -74,12 +74,13 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          file: ./Dockerfile_jdk
+          file: ./Dockerfile
           load: true
           tags: ${{ env.TEST_TAG }}
           secrets: |
             github_token=${{ secrets.GITHUB_TOKEN }}
           build-args: |
+            VECTOR=true
             GITHUB_USERNAME=${{ github.actor }}
             CLONE_FRESH=${{ github.run_id }}
           cache-from: type=registry,ref=${{ env.IMAGE_NAME }}:buildcache-${{ env.CACHE_SCOPE }}
@@ -88,7 +89,13 @@ jobs:
       - name: Start exist-ci containers
         run: |
           docker run -dit -p 8080:8080 --name exist-ci --rm ${{ env.TEST_TAG }}
-          sleep 35s
+          for c in $(docker ps --filter name=exist-ci --filter name=nonroot --format '{{.Names}}'); do
+            for i in $(seq 1 60); do
+              [ "$(docker inspect -f '{{.State.Health.Status}}' "$c")" = "healthy" ] && break
+              sleep 5
+            done
+            [ "$(docker inspect -f '{{.State.Health.Status}}' "$c")" = "healthy" ]
+          done
 
       # - name: Wait for exist-ci to boot
       #   run: |
@@ -105,6 +112,7 @@ jobs:
             bats --tap test/bats/03*.bats
             bats --tap test/bats/04*.bats
             bats --tap test/bats/05*.bats
+            bats --tap test/bats/10*.bats
             bats --tap test/bats/vector*.bats
 
       - name: debug logs
@@ -140,8 +148,9 @@ jobs:
         with:
           context: ./
           platforms: linux/amd64,linux/arm64
-          file: ./Dockerfile_jdk
+          file: ./Dockerfile
           build-args: |
+            VECTOR=true
             BRANCH=develop
             GITHUB_USERNAME=${{ github.actor }}
             CLONE_FRESH=${{ github.run_id }}

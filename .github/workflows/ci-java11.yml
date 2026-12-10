@@ -109,7 +109,7 @@ jobs:
           build-args: |
             BRANCH=master
             DISTRO_TAG=nonroot
-            USR=nonroot:nonroot
+            USR=65532:65532
             GITHUB_USERNAME=${{ github.actor }}
             CLONE_FRESH=${{ github.run_id }}
           secrets: |
@@ -141,7 +141,13 @@ jobs:
         run: |
           docker run -dit -p 8080:8080 --name exist-ci --rm ${{ env.TEST_TAG }}
           docker run -dit -p 8181:8080 -v $pwd/exist/autodeploy:/exist/autodeploy --name nonroot --rm ${{ env.TEST_TAG }}-nonroot
-          sleep 35s
+          for c in $(docker ps --filter name=exist-ci --filter name=nonroot --format '{{.Names}}'); do
+            for i in $(seq 1 60); do
+              [ "$(docker inspect -f '{{.State.Health.Status}}' "$c")" = "healthy" ] && break
+              sleep 5
+            done
+            [ "$(docker inspect -f '{{.State.Health.Status}}' "$c")" = "healthy" ]
+          done
 
       # - name: Wait for exist-ci to boot
       #   run: |
@@ -240,7 +246,7 @@ jobs:
           file: ./Dockerfile_j11
           build-args: |
             DISTRO_TAG=nonroot
-            USR=nonroot:nonroot
+            USR=65532:65532
             BRANCH=master
             GITHUB_USERNAME=${{ github.actor }}
             CLONE_FRESH=${{ github.run_id }}
@@ -317,7 +323,7 @@ jobs:
           build-args: |
             DISTRO_TAG=nonroot
             FLAVOR=slim
-            USR=nonroot:nonroot
+            USR=65532:65532
             BRANCH=master
             GITHUB_USERNAME=${{ github.actor }}
             CLONE_FRESH=${{ github.run_id }}

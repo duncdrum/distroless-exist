@@ -35,10 +35,21 @@
         </xsl:copy>
     </xsl:template>
 
+    <!-- current conf.xml ships <vector-models enabled="no"/>: enable it and register the model -->
+    <xsl:template match="vector-models">
+        <xsl:copy>
+            <xsl:apply-templates select="@* except @enabled"/>
+            <xsl:attribute name="enabled">yes</xsl:attribute>
+            <xsl:apply-templates select="node()[not(self::model[@id eq 'all-MiniLM-L6-v2'])]"/>
+            <model id="all-MiniLM-L6-v2" path="onnx-models/all-MiniLM-L6-v2" dimension="384"/>
+        </xsl:copy>
+    </xsl:template>
+
+    <!-- older conf.xml without a vector-models element -->
     <xsl:template match="exist[empty(vector-models)]">
         <xsl:copy>
             <xsl:apply-templates select="node()|@*"/>
-            <vector-models>
+            <vector-models enabled="yes">
                 <model id="all-MiniLM-L6-v2" path="onnx-models/all-MiniLM-L6-v2" dimension="384"/>
             </vector-models>
         </xsl:copy>

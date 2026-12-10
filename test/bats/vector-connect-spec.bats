@@ -14,10 +14,8 @@
 }
 
 @test "container reports healthy to docker" {
-  result=$(docker ps | grep -c 'healthy')
-  [ "$result" -eq 1 ]
-  #   result=$(docker ps | grep -o 'healthy')
-  # [ "$result" == 'healthy' ]
+  result=$(docker inspect -f '{{.State.Health.Status}}' exist-ci)
+  [ "$result" == 'healthy' ]
 }
 
 @test "logs show clean start" {
@@ -31,7 +29,7 @@
 }
 
 @test "no fatalities in logs" {
-  result=$(docker logs exist | grep -ow -c 'FATAL' || true)
+  result=$(docker logs exist-ci 2>&1 | grep -ow -c 'FATAL' || true)
   [ "$result" -eq 0 ]
 }
 

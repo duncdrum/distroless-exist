@@ -31,7 +31,7 @@
 }
 
 @test "no fatalities in logs" {
-  result=$(docker logs exist | grep -ow -c 'FATAL' || true)
+  result=$(docker logs exist-ci 2>&1 | grep -ow -c 'FATAL' || true)
   [ "$result" -eq 0 ]
 }
 

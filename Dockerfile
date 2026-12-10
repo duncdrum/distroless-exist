@@ -22,6 +22,8 @@
 
 ARG DISTRO_TAG=latest
 ARG FLAVOR=full
+# VECTOR=true builds the vector search variant (ONNX model, vector module enabled)
+ARG VECTOR=false
 
 FROM maven:3.9.16-eclipse-temurin-21 AS clone
 ARG BRANCH=develop
@@ -30,8 +32,12 @@ RUN git clone --single-branch --branch=${BRANCH} --depth=1 https://github.com/eX
 
 FROM maven:3.9.16-eclipse-temurin-21 AS builder
 ARG GITHUB_USERNAME
+ARG VECTOR
 COPY --from=clone /exist /exist
 RUN mkdir no-auto
+# Files added on top of the distribution; distroless has no shell, so assemble them here:
+# an empty data folder (mount point), and the JVM argument file read by the entrypoint
+RUN mkdir -p /extra/data /extra/etc && touch /extra/etc/jvm.args
 
 WORKDIR /exist
 # Copy Maven settings template
@@ -51,12 +57,30 @@ RUN --mount=type=cache,id=maven,target=/root/.m2 \
             "{gsub(/\\$\\{GITHUB_USERNAME\\}/, username); gsub(/\\$\\{GITHUB_TOKEN\\}/, token); print}" \
             /tmp/settings.xml.template > /root/.m2/settings.xml && \
         test -f /root/.m2/settings.xml || (echo "ERROR: settings.xml not found!" && exit 1) && \
+        PROFILES=$(if [ "$VECTOR" = "true" ]; then echo skip-build-dist-archives,onnx-model; else echo skip-build-dist-archives; fi) && \
         mvn -s /root/.m2/settings.xml -V -B --no-transfer-progress -q \
-            -Pskip-build-dist-archives \
+            -P"$PROFILES" \
             -DskipTests -Ddependency-check.skip=true -Ddocker=false \
             clean package && \
         rm -f /root/.m2/settings.xml && \
         echo "Cleaned up settings.xml to prevent token exposure"'
+
+# Vector variant: overlay vector defaults onto stock conf.xml, ship the model, add the JVM options
+COPY vector/conf-docker.xslt /tmp/conf-docker.xslt
+RUN if [ "$VECTOR" = "true" ]; then \
+        LIB=$(echo /exist/exist-distribution/target/exist-distribution*-dir/lib) && \
+        CONF="$LIB/../etc/conf.xml" && \
+        test -d "$LIB" && test -f "$CONF" && \
+        java -cp "$LIB/*" net.sf.saxon.Transform -s:"$CONF" -xsl:/tmp/conf-docker.xslt -o:/tmp/conf.xml && \
+        mv /tmp/conf.xml "$CONF" && \
+        cp -r /exist/exist-distribution/target/onnx-models /extra/onnx-models && \
+        printf '%s\n' '--enable-native-access=ALL-UNNAMED' '--add-modules=jdk.incubator.vector' > /extra/etc/jvm.args; \
+    fi
+
+# Logging: prefer the container config of the distribution (console only, request log opt-in via
+# EXIST_REQUEST_LOG_LEVEL); older branches do not have it and keep the log4j2.xml from this repo.
+RUN CONTAINER_LOG=$(echo /exist/exist-distribution/target/exist-distribution*-dir/etc/log4j2-container.xml) && \
+    if [ -f "$CONTAINER_LOG" ]; then cp "$CONTAINER_LOG" /extra/etc/log4j2.xml; fi
 
 COPY healthcheck/HealthCheck.java /tmp/healthcheck/HealthCheck.java
 RUN javac -d /tmp/healthcheck /tmp/healthcheck/HealthCheck.java
@@ -82,6 +106,9 @@ COPY --from=builder --chown=${USR} /exist/exist-distribution/target/exist-distri
 COPY --from=builder --chown=${USR} /exist/exist-distribution/target/exist-distribution*-dir/schema /exist/schema
 COPY --from=builder --chown=${USR} /tmp/healthcheck/HealthCheck.class /exist/healthcheck/HealthCheck.class
 COPY --chown=${USR} log4j2.xml /exist/etc
+# Empty data folder (so a fresh named volume on /exist/data inherits ownership of ${USR}),
+# jvm.args, and for the vector variant the ONNX models
+COPY --from=builder --chown=${USR} /extra/ /exist/
 
 
 EXPOSE 8080 8443
@@ -111,7 +138,6 @@ ENV JAVA_TOOL_OPTIONS="\
   -XX:+UseStringDeduplication \
   -XX:+UseContainerSupport \
   -XX:MaxRAMPercentage=${JVM_MAX_RAM_PERCENTAGE:-75.0} \
-  -XX:-UseBASE64Intrinsics \
   -XX:+ExitOnOutOfMemoryError"
 
 USER ${USR}
@@ -123,6 +149,8 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 CMD [ \
     "-XX:TieredStopAtLevel=1", "-XX:ActiveProcessorCount=1", \
     "-cp", "/exist/healthcheck", "HealthCheck" ]
 
-ENTRYPOINT [ "java", "org.exist.start.Main"]
+# JVM options for the application only (the healthcheck JVM does not read this file),
+# users can mount their own file over /exist/etc/jvm.args
+ENTRYPOINT [ "java", "@/exist/etc/jvm.args", "org.exist.start.Main"]
 
 CMD ["jetty"]

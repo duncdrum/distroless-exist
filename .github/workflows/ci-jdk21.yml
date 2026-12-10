@@ -74,12 +74,13 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          file: ./Dockerfile_jdk
+          file: ./Dockerfile
           load: true
           tags: ${{ env.TEST_TAG }}
           secrets: |
             github_token=${{ secrets.GITHUB_TOKEN }}
           build-args: |
+            VECTOR=true
             GITHUB_USERNAME=${{ github.actor }}
             CLONE_FRESH=${{ github.run_id }}
           cache-from: type=registry,ref=${{ env.IMAGE_NAME }}:buildcache-${{ env.CACHE_SCOPE }}
@@ -140,8 +141,9 @@ jobs:
         with:
           context: ./
           platforms: linux/amd64,linux/arm64
-          file: ./Dockerfile_jdk
+          file: ./Dockerfile
           build-args: |
+            VECTOR=true
             BRANCH=develop
             GITHUB_USERNAME=${{ github.actor }}
             CLONE_FRESH=${{ github.run_id }}

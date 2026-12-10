@@ -1,0 +1,27 @@
+test/bats/vector-connect-spec.bats
+  s_8e8a50010191e6::t_7e7472da58c7bb 17-18
+Dockerfile
+  s_8e8a50010191e6::t_d0c0d5380ff929 25-26,35,37-40,60,62,68-79,104-106,148-150
+vector/conf-docker.xslt
+  s_8e8a50010191e6::t_d0c0d5380ff929 38-48,52
+.github/workflows/ci-jdk21.yml
+  s_8e8a50010191e6::t_7e7472da58c7bb 77,83,144,146
+test/bats/vector-spec.bats
+  s_8e8a50010191e6::t_7e7472da58c7bb 6,11-13,17,22,29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0123241d665d8d06ede3d0c3151060f9258908a1",
+  "prompts": {},
+  "sessions": {
+    "s_8e8a50010191e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "021d7b34-2086-44bb-9c03-28d74a5fa55f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}

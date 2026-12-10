@@ -109,7 +109,7 @@ jobs:
           build-args: |
             BRANCH=master
             DISTRO_TAG=nonroot
-            USR=nonroot:nonroot
+            USR=65532:65532
             GITHUB_USERNAME=${{ github.actor }}
             CLONE_FRESH=${{ github.run_id }}
           secrets: |
@@ -231,7 +231,7 @@ jobs:
           file: ./Dockerfile_j8
           build-args: |
             DISTRO_TAG=nonroot
-            USR=nonroot:nonroot
+            USR=65532:65532
             BRANCH=master
             GITHUB_USERNAME=${{ github.actor }}
             CLONE_FRESH=${{ github.run_id }}
@@ -308,7 +308,7 @@ jobs:
           build-args: |
             DISTRO_TAG=nonroot
             FLAVOR=slim
-            USR=nonroot:nonroot
+            USR=65532:65532
             BRANCH=master
             GITHUB_USERNAME=${{ github.actor }}
             CLONE_FRESH=${{ github.run_id }}

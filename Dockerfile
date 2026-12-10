@@ -31,7 +31,7 @@ RUN git clone --single-branch --branch=${BRANCH} --depth=1 https://github.com/eX
 FROM maven:3.9.16-eclipse-temurin-21 AS builder
 ARG GITHUB_USERNAME
 COPY --from=clone /exist /exist
-RUN mkdir no-auto
+RUN mkdir no-auto empty-data
 
 WORKDIR /exist
 # Copy Maven settings template
@@ -82,6 +82,8 @@ COPY --from=builder --chown=${USR} /exist/exist-distribution/target/exist-distri
 COPY --from=builder --chown=${USR} /exist/exist-distribution/target/exist-distribution*-dir/schema /exist/schema
 COPY --from=builder --chown=${USR} /tmp/healthcheck/HealthCheck.class /exist/healthcheck/HealthCheck.class
 COPY --chown=${USR} log4j2.xml /exist/etc
+# Empty mount point so a fresh named volume on /exist/data inherits ownership of ${USR}
+COPY --from=builder --chown=${USR} /empty-data /exist/data
 
 
 EXPOSE 8080 8443

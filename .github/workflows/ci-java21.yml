@@ -105,7 +105,7 @@ jobs:
           context: .
           build-args: |
             DISTRO_TAG=nonroot
-            USR=nonroot:nonroot
+            USR=65532:65532
             GITHUB_USERNAME=${{ github.actor }}
             CLONE_FRESH=${{ github.run_id }}
           secrets: |
@@ -235,7 +235,7 @@ jobs:
           file: ./Dockerfile
           build-args: |
             DISTRO_TAG=nonroot
-            USR=nonroot:nonroot
+            USR=65532:65532
             BRANCH=develop
             GITHUB_USERNAME=${{ github.actor }}
             CLONE_FRESH=${{ github.run_id }}
@@ -311,7 +311,7 @@ jobs:
           build-args: |
             DISTRO_TAG=nonroot
             FLAVOR=slim
-            USR=nonroot:nonroot
+            USR=65532:65532
             BRANCH=develop
             GITHUB_USERNAME=${{ github.actor }}
             CLONE_FRESH=${{ github.run_id }}

@@ -42,6 +42,11 @@ Java version
 *   for exist v6: `j8` or `j11` (default)
 *   for exist v7 `j21` (no tag) (default)
 
+Non-root images
+
+* `nonroot` images run as the numeric user `65532:65532`, so Kubernetes can verify `runAsNonRoot`.
+* `/exist/data` is shipped as an empty folder owned by that user, so a fresh named volume mounted there is writable. Volumes that were already created as root-owned need a one-off `chown`, or in Kubernetes `securityContext.fsGroup: 65532`.
+
 Image flavor
 *   `slim` has and empty `autodeploy` folder
 *   `full` (default) with stock apps in autodeploy

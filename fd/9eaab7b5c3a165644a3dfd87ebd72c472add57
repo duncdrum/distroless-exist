@@ -1,0 +1,19 @@
+README.md
+  s_8e8a50010191e6::t_4cc0d0e81ba6ae 46-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fd9eaab7b5c3a165644a3dfd87ebd72c472add57",
+  "prompts": {},
+  "sessions": {
+    "s_8e8a50010191e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "021d7b34-2086-44bb-9c03-28d74a5fa55f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}

@@ -141,7 +141,13 @@ jobs:
         run: |
           docker run -dit -p 8080:8080 --name exist-ci --rm ${{ env.TEST_TAG }}
           docker run -dit -p 8181:8080 -v $pwd/exist/autodeploy:/exist/autodeploy --name nonroot --rm ${{ env.TEST_TAG }}-nonroot
-          sleep 35s
+          for c in $(docker ps --filter name=exist-ci --filter name=nonroot --format '{{.Names}}'); do
+            for i in $(seq 1 60); do
+              [ "$(docker inspect -f '{{.State.Health.Status}}' "$c")" = "healthy" ] && break
+              sleep 5
+            done
+            [ "$(docker inspect -f '{{.State.Health.Status}}' "$c")" = "healthy" ]
+          done
 
       # - name: Wait for exist-ci to boot
       #   run: |

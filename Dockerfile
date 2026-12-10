@@ -77,6 +77,11 @@ RUN if [ "$VECTOR" = "true" ]; then \
         printf '%s\n' '--enable-native-access=ALL-UNNAMED' '--add-modules=jdk.incubator.vector' > /extra/etc/jvm.args; \
     fi
 
+# Logging: prefer the container config of the distribution (console only, request log opt-in via
+# EXIST_REQUEST_LOG_LEVEL); older branches do not have it and keep the log4j2.xml from this repo.
+RUN CONTAINER_LOG=$(echo /exist/exist-distribution/target/exist-distribution*-dir/etc/log4j2-container.xml) && \
+    if [ -f "$CONTAINER_LOG" ]; then cp "$CONTAINER_LOG" /extra/etc/log4j2.xml; fi
+
 COPY healthcheck/HealthCheck.java /tmp/healthcheck/HealthCheck.java
 RUN javac -d /tmp/healthcheck /tmp/healthcheck/HealthCheck.java
 

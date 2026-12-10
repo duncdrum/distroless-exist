@@ -47,6 +47,12 @@ Non-root images
 * `nonroot` images run as the numeric user `65532:65532`, so Kubernetes can verify `runAsNonRoot`.
 * `/exist/data` is shipped as an empty folder owned by that user, so a fresh named volume mounted there is writable. Volumes that were already created as root-owned need a one-off `chown`, or in Kubernetes `securityContext.fsGroup: 65532`.
 
+JVM options and debugging
+*   Do not put agents that open a port (JDWP `-agentlib:jdwp`, remote JMX) into `JAVA_TOOL_OPTIONS` or `JDK_JAVA_OPTIONS`: the healthcheck JVM inherits them, fails with "Address already in use", and the container turns `unhealthy`. Mount an argument file over `/exist/etc/jvm.args` instead; only the application JVM reads it.
+*   Replacing `JAVA_TOOL_OPTIONS` drops all image defaults and eXist-db no longer finds its configuration; use `JDK_JAVA_OPTIONS` to add options.
+*   For JDWP use `address=*:5005` (`address=5005` only listens on loopback inside the container) and publish to `127.0.0.1` only, JDWP has no authentication.
+*   Heap dump on out-of-memory: `-e JDK_JAVA_OPTIONS="-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/dumps" -v "$PWD/dumps:/dumps"` (the folder must be writable by the container user).
+
 Image flavor
 *   `slim` has and empty `autodeploy` folder
 *   `full` (default) with stock apps in autodeploy
